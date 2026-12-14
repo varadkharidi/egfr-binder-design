@@ -1,8 +1,8 @@
 # EGFR Binder Design
 
 Nineteen de novo binder designs against human EGFR, submitted to **Challenge 1 of the
-2026 Anthropic × Adaptyv Protein Design Competition**. Sequences were generated through
-LLM-guided design and screened in silico with ESMFold2 and ProteinMPNN before submission.
+2026 Anthropic × Adaptyv Protein Design Competition**. Sequences were generated through LLM-guided design; the ESMFold2 and ProteinMPNN
+figures below come from Proteinbase's automatic evaluation, run after upload.
 
 Wet-lab validation is run by Adaptyv Bio; results are expected to publish openly on
 Proteinbase in early 2027.
@@ -36,14 +36,18 @@ Two structural strategies were submitted in parallel:
 - **Nanobody-format binders** (6 designs, 119–122 aa) — designs on an immunoglobulin
   framework with engineered CDR loops.
 
-Each strategy was submitted in four epitope/hotspot variants (`h0`–`h3`).
+Each strategy was submitted across a histidine titration. The `h` number in every design
+name is its engineered histidine count, 0 to 3 — histidine's imidazole pKa sits near
+6.0–6.5, so it carries charge at pH 6.5 and is largely neutral at pH 7.4, which is the
+mechanism the challenge's pH objective calls for. The zero-histidine designs are the
+control arm: no switch is expected there.
 
 ### Naming
 
 ```
 eg3-mb3s-h2-05
     |   |  |  +-- design index
-    |   |  +----- hotspot variant (h0-h3)
+    |   |  +----- engineered histidine count (h0-h3)
     |   +-------- scaffold: mb3s / mb3 / mb4 = 3- or 4-helix bundle, nb = nanobody
     +------------ challenge 1, EGFR domain III
 ```
@@ -84,11 +88,16 @@ The two strategies separated sharply on structure-prediction confidence:
 
 The nanobodies fold confidently and score well under ProteinMPNN, which is expected — they
 sit on a natural immunoglobulin framework that structure predictors have seen extensively.
-The de novo helical bundles are far less confident, with most below the pLDDT 70 mark
-usually treated as the floor for a trustworthy prediction. That gap is the honest headline
-of this submission: composing a helical bundle from heptad rules through a language model
-produces sequences that predictors do not confidently fold, at least without a diffusion
-backbone to design onto.
+The de novo helical bundles are far less confident: twelve of thirteen fall below the pLDDT
+70 mark usually treated as the floor for a trustworthy prediction. That gap is the honest
+headline of this submission — composing a helical bundle from heptad rules through a
+language model produces sequences that predictors do not confidently fold, at least without
+a diffusion backbone to design onto.
+
+The isoelectric point rises with histidine count within each family, the expected signature
+of added protonatable groups. The fold column also reports what ESMFold2 predicted rather
+than what was intended: three designs built as four-helix bundles came back as three
+helices, and one as two.
 
 These are **monomer-level** metrics. The evaluation pipeline reports `esmfold2_iptm` as 0
 across every design, so none of these numbers speak to the predicted binding interface —
